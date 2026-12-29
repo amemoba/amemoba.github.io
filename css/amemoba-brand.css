@@ -563,7 +563,7 @@ html.is-animating .transition-fade {
     display: contents;
   }
 
-  .am-notice p span:nth-child(2) {
+  .am-notice p > span:nth-child(2) {
     grid-row: 2;
     grid-column: 1 / -1;
   }
@@ -1301,6 +1301,22 @@ div.tabs .tab-content .tab-pane > p:first-child {
 
 .am-part {
   display: inline-block;
+}
+
+/* Parts between full-width spaces. Every part starts with its space, so the
+   parts are shifted left by one space: a new line does not look indented. */
+.am-parts {
+  display: block;
+  margin-left: -1em;
+}
+
+.am-parts .am-part {
+  padding-left: 1em;
+  text-indent: -1em;
+}
+
+.am-parts .am-part:first-child {
+  text-indent: 0;
 }
 
 .am-shop dd a {
